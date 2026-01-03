@@ -1,0 +1,9 @@
+Name	Role	Gender	Email ID	Mobile No.	Stream	Academic Year
+Thirumurugan S	Team Leader	M	muruganthiru5210@gmail.com	7010822210	CSE	3
+Thilip T	Team Member	M	thilipthilip702@gmail.com	9342543900	CSE	3
+Vishal Suriya KR	Team Member	M	vishalsuriya2005@gmail.com	6383472926	CSE	3
+Vishwa Kumar P	Team Member	M	vk5266919@gmail.com	8825665653	CSE	3
+Tharanya S	Team Member	F	tharanya.satheesh@gmail.com	8618321995	CSE	2
+Susaritha G	Team Member	F	susarithasusaritha@gmail.com	9344066382	CSE	2
+
+

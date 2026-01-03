@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.cache/
+.git
+.vscode
+*.log
+.env
+*.whl

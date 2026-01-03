@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmMate - AI Powered Farming Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* FarmMate - CSS Stylesheet */
+
+        :root {
+            --primary-color: #27ae60;
+            --secondary-color: #2ecc71;
+            --accent-color: #f39c12;
+            --danger-color: #e74c3c;
+            --warning-color: #f1c40f;
+            --dark-bg: #1a1a1a;
+            --light-bg: #f5f5f5;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --border-color: #ddd;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0f2f1 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ===== HEADER/HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* ===== FORMS ===== */
+        .form-container {
+            background: linear-gradient(135deg, #fafafa 0%, #f0f9ff 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input[type="number"],
+        .form-group input[type="text"],
+        .form-group select {
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input[type="number"]:focus,
+        .form-group input[type="text"]:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(39, 174, 96, 0.3);
+        }
+
+        .form-group input[type="range"] {
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .form-group input[type="range"] + span {
+            margin-left: 1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .info-text {
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin: 1rem 0;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            color: white;
+            box-shadow: 0 4px 8px rgba(127, 140, 141, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(127, 140, 141, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-voice {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-voice:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-voice.recording {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 6px 16px rgba(231, 76, 60, 0.6);
+            }
+        }
+
+        .voice-status {
+            padding: 0.5rem 1rem;
+            background: #e3f2fd;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #1976d2;
+            margin-top: 0.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESULTS ===== */
+        .result-container {
+            margin-top: 2rem;
+            animation: slideIn 0.5s ease;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f0fff4 0%, #e0f7fa 100%);
+            border-left: 5px solid var(--primary-color);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .result-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .result-confidence {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .result-recommendation {
+            color: #666;
+            font-size: 1rem;
+            margin: 1rem 0;
+            line-height: 1.8;
+        }
+
+        .composition {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .composition p {
+            margin: 0.5rem 0;
+            color: #555;
+        }
+
+        .severity-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .severity-badge.high {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .severity-badge.medium {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .severity-badge.low {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* ===== WEATHER ===== */
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .weather-card {
+            background: linear-gradient(135deg, #fff3e0 0%, #fff9c4 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: var(--shadow);
+        }
+
+        .weather-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .weather-card p {
+            margin: 0.8rem 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .weather-card strong {
+            color: var(--primary-color);
+        }
+
+        .forecast-container {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .forecast-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            border: 2px solid var(--border-color);
+        }
+
+        .forecast-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .alerts-container {
+            background: #ffe0e0;
+            border-left: 4px solid var(--danger-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        .alerts-container h3 {
+            color: var(--danger-color);
+            margin-bottom: 1rem;
+        }
+
+        .alert-item {
+            color: #c0392b;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 3px;
+        }
+
+        /* ===== CHATBOT ===== */
+        .chatbot-container {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e1f5fe 100%);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .chatbot-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .chatbot-header select {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 3px;
+            background: white;
+            color: var(--text-color);
+        }
+
+        .chat-box {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 1rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message p {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .bot-message {
+            justify-content: flex-start;
+        }
+
+        .bot-message p {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .user-message p {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-top: 1px solid var(--border-color);
+        }
+
+        #chatInput {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        #chatInput:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* ===== DAILY ACTIVITIES ===== */
+        .daily-activities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .activity-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .activity-card.urgent {
+            border-left-color: var(--danger-color);
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+        }
+
+        .activity-card.completed {
+            border-left-color: #95a5a6;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            opacity: 0.7;
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .activity-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .activity-priority {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .activity-priority.high {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .activity-priority.medium {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .activity-priority.low {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .activity-details {
+            margin: 1rem 0;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .activity-details p {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .activity-details i {
+            color: var(--primary-color);
+            width: 20px;
+        }
+
+        .activity-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-complete {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-complete:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-skip {
+            background: #95a5a6;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-skip:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+
+        .no-activities {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .no-activities i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        /* ===== FARM RECORDS ===== */
+        .records-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .record-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .record-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+        }
+
+        .record-section h3 i {
+            font-size: 1.3rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .form-group-row {
+                grid-template-columns: 1fr;
+            }
+
+            .weather-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-box {
+                height: 300px;
+            }
+
+            .message p {
+                max-width: 95%;
+            }
+
+            .records-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .result-text {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ===== LEAF DISEASE DETECTION - IMAGE UPLOAD ===== */
+        .upload-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .image-upload-area {
+            border: 3px dashed var(--border-color);
+            border-radius: 10px;
+            padding: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.05) 0%, rgba(46, 204, 113, 0.05) 100%);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%);
+        }
+
+        .image-upload-area i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .image-upload-area h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .image-upload-area p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        #imagePreview {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+
+        #previewImg {
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+        }
+
+        #fileName {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Characteristics Grid */
+        .characteristics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .characteristic-card {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.1) 0%, rgba(46, 204, 113, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .characteristic-card h5 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .characteristic-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .characteristic-scale {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* Disease Result */
+        .disease-result {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9f7 100%);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .diagnosis-info {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .diagnosis-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .treatment-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .treatment-section h4 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .treatment-section p {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Severity Badge */
+        .severity-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .severity-badge.healthy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .severity-badge.minor {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .severity-badge.moderate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .severity-badge.severe {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* ===== AUTH MODAL ===== */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            z-index: 10001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        .auth-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1rem;
+        }
+
+        .auth-modal-header h2 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .close-modal {
+            font-size: 2rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+
+        .auth-form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .auth-form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .auth-form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+        }
+
+        .auth-toggle a {
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .user-profile:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .user-profile i {
+            font-size: 1.2rem;
+        }
+
+        .logout-btn {
+            background: rgba(231, 76, 60, 0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(231, 76, 60, 0.4);
+        }
+
+        /* Record Detail Row */
+        .record-detail-row {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .record-detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .record-detail-row strong {
+            min-width: 140px;
+            color: var(--primary-color);
+        }
+
+        .record-detail-row span {
+            flex: 1;
+            color: #555;
+        }
+
+        .record-vertical-line {
+            width: 2px;
+            height: 100%;
+            background: var(--primary-color);
+            margin: 0 1rem;
+        }
+
+        /* Content Blocker - Show until logged in */
+        .content-blocker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .content-blocker-message {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-blocker-message h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .content-blocker-message p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Horizontal Table Layout */
+        .record-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .record-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .record-table th {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.2);
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        .record-table td {
+            padding: 0.9rem 1rem;
+            border: 1px solid #e8e8e8;
+            color: #555;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        .record-table tbody tr:hover td {
+            background: rgba(39, 174, 96, 0.05);
+            transition: background 0.2s ease;
+        }
+
+        /* Green theme for current crops */
+        .record-table.green-theme th {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+
+        /* Orange theme for historical records */
+        .record-table.orange-theme th {
+            background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+        }
+
+        /* Red theme for expenses */
+        .record-table.red-theme th {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .record-table.red-theme {
+            background: #ffebee;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .summary-card h4 {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-card .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .summary-card .label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Content Blocker - Shows until user logs in -->
+    <div id="contentBlocker" class="content-blocker">
+        <div class="content-blocker-message">
+            <i class="fas fa-leaf" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h2>Welcome to FarmMate</h2>
+            <p>Please login or create an account to access the AI-powered farming assistant platform.</p>
+            <button class="btn btn-primary" onclick="showLoginModal()" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                <i class="fas fa-sign-in-alt"></i> Login / Sign Up
+            </button>
+        </div>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-leaf"></i> FarmMate
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#crop-section" class="nav-link">Crop Recommendation</a></li>
+                <li><a href="#fertilizer-section" class="nav-link">Fertilizer</a></li>
+                <li><a href="#disease-section" class="nav-link">Disease Detection</a></li>
+                <li><a href="#weather-section" class="nav-link">Weather</a></li>
+                <li><a href="#chatbot-section" class="nav-link">Chat</a></li>
+            </ul>
+            <div id="authSection">
+                <button class="btn btn-primary" onclick="showLoginModal()" id="loginBtn" style="padding: 0.6rem 1.2rem;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div id="userProfile" class="user-profile" style="display: none;">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName"></span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2 id="modalTitle">Login to FarmMate</h2>
+                <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" style="display: block;">
+                <div class="auth-form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" required placeholder="Enter your username">
+                </div>
+                <div class="auth-form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                <div class="auth-toggle">
+                    Don't have an account? <a onclick="showSignupForm()">Sign Up</a>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" style="display: none;">
+                <div class="auth-form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required placeholder="Enter your name">
+                </div>
+                <div class="auth-form-group">
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" required placeholder="Choose a username">
+                </div>
+                <div class="auth-form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required placeholder="Create a password">
+                </div>
+                <div class="auth-form-group">
+                    <label for="signupLocation">Location</label>
+                    <input type="text" id="signupLocation" placeholder="e.g., Wayanad, Kerala">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+                <div class="auth-toggle">
+                    Already have an account? <a onclick="showLoginForm()">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>🌾 FarmMate</h1>
+            <p>AI-Powered Farming Assistant for Smart Agriculture</p>
+            <p class="subtitle">Get crop recommendations, fertilizer suggestions, disease detection, weather alerts & more!</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- ===== DAILY ACTIVITIES SECTION ===== -->
+        <section id="daily-activities-section" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-calendar-check"></i> Today's Farm Activities</h2>
+                <p>Track and manage your daily farming tasks</p>
+            </div>
+
+            <div id="dailyActivitiesContainer" class="daily-activities-container">
+                <!-- Activities will be loaded here dynamically -->
+            </div>
+        </section>
+
+        <!-- ===== CROP RECOMMENDATION SECTION ===== -->
+        <section id="crop-section" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-seedling"></i> Crop Recommendation</h2>
+                <p>Get AI-powered crop recommendations based on your soil and weather conditions</p>
+            </div>
+
+            <div class="form-container">
+                <form id="cropForm" class="form">
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="nitrogen">Nitrogen (mg/kg)</label>
+                            <input type="number" id="nitrogen" name="nitrogen" value="50" min="0" max="150" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phosphorus">Phosphorus (mg/kg)</label>
+                            <input type="number" id="phosphorus" name="phosphorus" value="50" min="0" max="150" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="potassium">Potassium (mg/kg)</label>
+                            <input type="number" id="potassium" name="potassium" value="50" min="0" max="150" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="temperature">Temperature (°C)</label>
+                            <input type="number" id="temperature" name="temperature" value="25" min="-10" max="50" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="humidity">Humidity (%)</label>
+                            <input type="number" id="humidity" name="humidity" value="60" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rainfall">Rainfall (mm)</label>
+                            <input type="number" id="rainfall" name="rainfall" value="150" min="0" max="500" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ph">Soil pH</label>
+                        <input type="number" id="ph" name="ph" value="6.5" min="4" max="9" step="0.1" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Get Crop Recommendation</button>
+                </form>
+            </div>
+
+            <div id="cropResult" class="result-container" style="display:none;">
+                <div class="result-card">
+                    <h3><i class="fas fa-check-circle"></i> Recommended Crop</h3>
+                    <p class="result-text" id="cropName"></p>
+                    <p class="result-confidence" id="cropConfidence"></p>
+                    <p class="result-recommendation" id="cropRecommendation"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FERTILIZER RECOMMENDATION SECTION ===== -->
+        <section id="fertilizer-section" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-flask"></i> Fertilizer Recommendation</h2>
+                <p>Get personalized fertilizer suggestions based on soil type and nutrients</p>
+            </div>
+
+            <div class="form-container">
+                <form id="fertilizerForm" class="form">
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="fert_nitrogen">Nitrogen (mg/kg)</label>
+                            <input type="number" id="fert_nitrogen" name="nitrogen" value="50" min="0" max="150" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fert_phosphorus">Phosphorus (mg/kg)</label>
+                            <input type="number" id="fert_phosphorus" name="phosphorus" value="50" min="0" max="150" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fert_potassium">Potassium (mg/kg)</label>
+                            <input type="number" id="fert_potassium" name="potassium" value="50" min="0" max="150" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="fert_temperature">Temperature (°C)</label>
+                            <input type="number" id="fert_temperature" name="temperature" value="25" min="-10" max="50" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fert_humidity">Humidity (%)</label>
+                            <input type="number" id="fert_humidity" name="humidity" value="60" min="0" max="100" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soil_type">Soil Type</label>
+                        <select id="soil_type" name="soil_type" required>
+                            <option value="Clay">Clay</option>
+                            <option value="Sandy">Sandy</option>
+                            <option value="Loam" selected>Loam</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Get Fertilizer Suggestion</button>
+                </form>
+            </div>
+
+            <div id="fertilizerResult" class="result-container" style="display:none;">
+                <div class="result-card">
+                    <h3><i class="fas fa-check-circle"></i> Recommended Fertilizer</h3>
+                    <p class="result-text" id="fertilizerName"></p>
+                    <p class="result-confidence" id="fertilizerConfidence"></p>
+                    <div id="fertilizerComposition" class="composition"></div>
+                    <p class="result-recommendation" id="fertilizerRecommendation"></p>
+                    <p><strong>Dosage:</strong> <span id="fertilizerDosage"></span></p>
+                    <p><strong>Application Time:</strong> <span id="fertilizerTime"></span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LEAF DISEASE DETECTION SECTION ===== -->
+        <section id="disease-section" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-leaf"></i> Leaf Disease Detection</h2>
+                <p>Upload leaf images to detect diseases and analyze Leaf Color, Texture, and Spots</p>
+            </div>
+
+            <div class="form-container">
+                <div class="upload-container">
+                    <div class="image-upload-area" id="dropZone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Upload Leaf Image</h3>
+                        <p>Drag and drop your leaf image here or click to browse</p>
+                        <input type="file" id="leafImage" name="leafImage" accept="image/*" style="display:none;">
+                        <button type="button" class="btn btn-primary" onclick="document.getElementById('leafImage').click()">Choose Image</button>
+                    </div>
+                    
+                    <div id="imagePreview" style="display:none; text-align:center; margin-top:20px;">
+                        <img id="previewImg" src="" alt="Preview" style="max-width:300px; max-height:300px; border-radius:10px;">
+                        <p id="fileName" style="margin-top:10px;"></p>
+                    </div>
+
+                    <div id="analysisValues" style="display:none; margin-top:20px;">
+                        <h4>Detected Leaf Characteristics:</h4>
+                        <div class="characteristics-grid">
+                            <div class="characteristic-card">
+                                <h5>Leaf Color</h5>
+                                <p class="characteristic-value" id="detectedColor">-</p>
+                                <p class="characteristic-scale">(0-255)</p>
+                            </div>
+                            <div class="characteristic-card">
+                                <h5>Texture Index</h5>
+                                <p class="characteristic-value" id="detectedTexture">-</p>
+                                <p class="characteristic-scale">(0-255)</p>
+                            </div>
+                            <div class="characteristic-card">
+                                <h5>Spots Count</h5>
+                                <p class="characteristic-value" id="detectedSpots">-</p>
+                                <p class="characteristic-scale">(0-255)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <button type="button" id="analyzeBtn" class="btn btn-primary" style="display:none;" onclick="analyzeLeafImage()">Analyze Leaf Image</button>
+                        <button type="button" class="btn btn-secondary" onclick="clearLeafImage()" style="display:none;" id="clearBtn">Clear Image</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="diseaseResult" class="result-container" style="display:none;">
+                <div class="result-card disease-result">
+                    <h3><i class="fas fa-diagnosis"></i> Disease Detection Results</h3>
+                    
+                    <div class="diagnosis-info">
+                        <h4 id="diagnosisTitle"></h4>
+                        <p id="diagnosisDescription" class="result-text"></p>
+                        <p class="result-confidence"><strong>Confidence:</strong> <span id="diseaseConfidence"></span></p>
+                        <p><strong>Severity Level:</strong> <span id="diseaseSeverity" class="severity-badge"></span></p>
+                    </div>
+
+                    <div class="treatment-section">
+                        <h4><i class="fas fa-prescription-bottle"></i> Recommended Treatment</h4>
+                        <p id="diseaseRemedy" class="result-recommendation"></p>
+                    </div>
+
+                    <div class="action-buttons" style="margin-top:20px;">
+                        <button class="btn btn-primary" onclick="speakDiagnosis()"><i class="fas fa-volume-up"></i> Listen to Diagnosis</button>
+                        <button class="btn btn-secondary" onclick="clearLeafImage()">Analyze Another Leaf</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WEATHER SECTION ===== -->
+        <section id="weather-section" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-cloud-sun"></i> Weather Forecast & Alerts</h2>
+                <p>Get weather predictions and farming alerts for your location</p>
+            </div>
+
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="weather_city">Enter City/Location</label>
+                    <input type="text" id="weather_city" name="city" value="Kochi" required>
+                    <button type="button" class="btn btn-primary" onclick="getWeather()">Get Weather</button>
+                </div>
+            </div>
+
+            <div id="weatherResult" class="result-container" style="display:none;">
+                <div class="weather-grid">
+                    <div class="weather-card">
+                        <h3>Current Weather</h3>
+                        <p><i class="fas fa-thermometer-half"></i> <strong id="currentTemp"></strong></p>
+                        <p><i class="fas fa-droplet"></i> Humidity: <strong id="currentHumidity"></strong>%</p>
+                        <p><i class="fas fa-cloud-rain"></i> Rainfall: <strong id="currentRainfall"></strong> mm</p>
+                        <p><i class="fas fa-wind"></i> Wind: <strong id="currentWind"></strong> km/h</p>
+                    </div>
+
+                    <div id="forecastContainer" class="forecast-container"></div>
+                </div>
+
+                <div id="alertsContainer" class="alerts-container" style="display:none;">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Weather Alerts</h3>
+                    <div id="alertsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CHATBOT SECTION ===== -->
+        <section id="chatbot-section" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-comments"></i> FarmMate Chatbot</h2>
+                <p>Chat with our AI assistant in English or Malayalam</p>
+            </div>
+
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <label for="chatLanguage">Language:</label>
+                    <select id="chatLanguage">
+                        <option value="english">English</option>
+                        <option value="malayalam">Malayalam</option>
+                    </select>
+                </div>
+
+                <div id="chatBox" class="chat-box">
+                    <div class="message bot-message">
+                        <p>Hello! I'm FarmMate. How can I help you today?</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Ask me anything about farming..." autocomplete="off">
+                    <button type="button" class="btn btn-voice" id="voiceBtn" onclick="toggleVoiceRecognition()" title="Voice Input">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="sendMessage()">Send</button>
+                </div>
+                <div id="voiceStatus" class="voice-status" style="display: none;">
+                    <span id="voiceStatusText">🎤 Listening...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FARM RECORDS SECTION ===== -->
+        <section id="records-section" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-book"></i> Farm Records</h2>
+                <p>Track your crops, expenses, and farming activities</p>
+            </div>
+
+            <div class="records-container">
+                <div id="recordsList" class="records-list"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 FarmMate - AI Powered Farming Assistant | Helping Kerala Farmers Make Smarter Decisions</p>
+    </footer>
+
+    <script>
+        // FarmMate Frontend - JavaScript
+
+        // API base URL - uses backend service name for Docker, localhost for development
+        let API_BASE = '/api';
+
+        // ============================================================================
+        // USER AUTHENTICATION & LOCAL STORAGE
+        // ============================================================================
+
+        // Initialize users in localStorage if not exists
+        if (!localStorage.getItem('farmmate_users')) {
+            localStorage.setItem('farmmate_users', JSON.stringify([]));
+        }
+
+        // Global authentication functions - Must be available immediately
+        window.showLoginModal = function() {
+            console.log('showLoginModal called');
+            const modal = document.getElementById('authModal');
+            if (modal) {
+                modal.style.display = 'block';
+                showLoginForm();
+            } else {
+                console.error('authModal element not found');
+            }
+        };
+
+        window.closeAuthModal = function() {
+            const modal = document.getElementById('authModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+        window.showLoginForm = function() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            if (loginForm) loginForm.style.display = 'block';
+            if (signupForm) signupForm.style.display = 'none';
+            if (modalTitle) modalTitle.textContent = 'Login to FarmMate';
+        };
+
+        window.showSignupForm = function() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            if (loginForm) loginForm.style.display = 'none';
+            if (signupForm) signupForm.style.display = 'block';
+            if (modalTitle) modalTitle.textContent = 'Sign Up for FarmMate';
+        };
+
+        window.logout = function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('farmmate_current_user');
+                const loginBtn = document.getElementById('loginBtn');
+                const userProfile = document.getElementById('userProfile');
+                
+                if (loginBtn) loginBtn.style.display = 'block';
+                if (userProfile) userProfile.style.display = 'none';
+                
+                showContentBlocker();
+                alert('Logged out successfully!');
+                loadFarmRecords(); // Reload with default records
+            }
+        };
+
+        function showContentBlocker() {
+            const blocker = document.getElementById('contentBlocker');
+            if (blocker) {
+                blocker.style.display = 'flex';
+            }
+        }
+
+        function hideContentBlocker() {
+            const blocker = document.getElementById('contentBlocker');
+            if (blocker) {
+                blocker.style.display = 'none';
+            }
+        }
+
+        // Check if user is logged in on page load
+        function checkAuthStatus() {
+            const currentUser = localStorage.getItem('farmmate_current_user');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                showUserProfile(user);
+                hideContentBlocker();
+            } else {
+                showContentBlocker();
+            }
+        }
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('farmmate_users'));
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                localStorage.setItem('farmmate_current_user', JSON.stringify(user));
+                showUserProfile(user);
+                hideContentBlocker();
+                closeAuthModal();
+                alert(`Welcome back, ${user.name}!`);
+                loadFarmRecords(); // Reload records with user data
+                loadDailyActivities(); // Load daily activities
+            } else {
+                alert('Invalid username or password!');
+            }
+        });
+
+        // Signup Form Handler
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const username = document.getElementById('signupUsername').value;
+            const password = document.getElementById('signupPassword').value;
+            const location = document.getElementById('signupLocation').value || 'Not specified';
+
+            const users = JSON.parse(localStorage.getItem('farmmate_users'));
+            
+            // Check if user already exists
+            if (users.find(u => u.username === username)) {
+                alert('Username already exists! Please choose another one.');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                username: username,
+                password: password,
+                location: location,
+                joinedDate: new Date().toLocaleDateString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('farmmate_users', JSON.stringify(users));
+            localStorage.setItem('farmmate_current_user', JSON.stringify(newUser));
+            
+                showUserProfile(newUser);
+                hideContentBlocker();
+                closeAuthModal();
+                alert(`Welcome to FarmMate, ${name}!`);
+                loadFarmRecords(); // Load records with user data
+                loadDailyActivities(); // Load daily activities
+            });        function showUserProfile(user) {
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('userProfile').style.display = 'flex';
+            document.getElementById('userName').textContent = user.name;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('authModal');
+            if (event.target == modal) {
+                closeAuthModal();
+            }
+        }
+
+        // ============================================================================
+        // DAILY ACTIVITIES
+        // ============================================================================
+        function loadDailyActivities() {
+            const container = document.getElementById('dailyActivitiesContainer');
+            const currentUser = localStorage.getItem('farmmate_current_user');
+            
+            if (!currentUser) {
+                container.innerHTML = '<div class="no-activities"><i class="fas fa-calendar-times"></i><p>Please login to view your daily activities</p></div>';
+                return;
+            }
+
+            const user = JSON.parse(currentUser);
+            const today = new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            
+            // Generate activities based on current crops and season
+            const activities = generateActivitiesForUser(user, farmerRecords.currentCrops);
+            
+            if (activities.length === 0) {
+                container.innerHTML = `
+                    <div class="no-activities">
+                        <i class="fas fa-check-circle"></i>
+                        <p>All tasks completed for today! Great work, ${user.name}!</p>
+                        <p style="font-size: 0.9rem; color: #666;">${today}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = `
+                <div style="grid-column: 1 / -1; margin-bottom: 1rem;">
+                    <p style="color: #666; font-size: 0.95rem;"><i class="fas fa-calendar-day"></i> ${today}</p>
+                    <p style="color: var(--primary-color); font-weight: 600; margin-top: 0.5rem;">Hello ${user.name}, you have ${activities.length} tasks scheduled for today</p>
+                </div>
+                ${activities.map(activity => `
+                    <div class="activity-card ${activity.priority === 'high' ? 'urgent' : ''}" data-activity-id="${activity.id}">
+                        <div class="activity-header">
+                            <div class="activity-title">
+                                <i class="${activity.icon}"></i>
+                                ${activity.title}
+                            </div>
+                            <span class="activity-priority ${activity.priority}">${activity.priority.toUpperCase()}</span>
+                        </div>
+                        <div class="activity-details">
+                            <p><i class="fas fa-seedling"></i> <strong>Crop:</strong> ${activity.crop}</p>
+                            <p><i class="fas fa-map-marker-alt"></i> <strong>Area:</strong> ${activity.area}</p>
+                            <p><i class="fas fa-clock"></i> <strong>Time:</strong> ${activity.time}</p>
+                            <p style="margin-top: 0.5rem;">${activity.description}</p>
+                        </div>
+                        <div class="activity-actions">
+                            <button class="btn-complete" onclick="markActivityComplete('${activity.id}')">
+                                <i class="fas fa-check"></i> Complete
+                            </button>
+                            <button class="btn-skip" onclick="skipActivity('${activity.id}')">
+                                <i class="fas fa-forward"></i> Skip
+                            </button>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function generateActivitiesForUser(user, currentCrops) {
+            const activities = [];
+            const dayOfWeek = new Date().getDay();
+            
+            // Generate activities based on current crops
+            if (currentCrops && currentCrops.length > 0) {
+                currentCrops.forEach((crop, index) => {
+                    // Watering tasks
+                    if (dayOfWeek % 2 === 0) {
+                        activities.push({
+                            id: `water-${index}`,
+                            title: `Water ${crop.crop} Plants`,
+                            crop: crop.crop,
+                            area: crop.area,
+                            time: '6:00 AM - 8:00 AM',
+                            priority: 'high',
+                            icon: 'fas fa-water',
+                            description: 'Water your crops thoroughly to maintain soil moisture'
+                        });
+                    }
+                    
+                    // Fertilizer tasks
+                    if (dayOfWeek % 3 === 0) {
+                        activities.push({
+                            id: `fertilize-${index}`,
+                            title: `Apply Fertilizer to ${crop.crop}`,
+                            crop: crop.crop,
+                            area: crop.area,
+                            time: '9:00 AM - 11:00 AM',
+                            priority: 'medium',
+                            icon: 'fas fa-leaf',
+                            description: 'Apply organic or synthetic fertilizer based on crop needs'
+                        });
+                    }
+                    
+                    // Pest inspection
+                    if (dayOfWeek % 4 === 0) {
+                        activities.push({
+                            id: `inspect-${index}`,
+                            title: `Inspect ${crop.crop} for Pests`,
+                            crop: crop.crop,
+                            area: crop.area,
+                            time: '2:00 PM - 4:00 PM',
+                            priority: 'medium',
+                            icon: 'fas fa-bug',
+                            description: 'Check for pest damage and take preventive measures'
+                        });
+                    }
+                });
+            }
+            
+            // Add some default activities if no crops
+            if (activities.length === 0) {
+                activities.push({
+                    id: 'general-1',
+                    title: 'Check Weather Forecast',
+                    crop: 'General',
+                    area: 'Farm',
+                    time: '8:00 AM',
+                    priority: 'low',
+                    icon: 'fas fa-cloud-sun',
+                    description: 'Review the daily weather to plan your farm activities'
+                });
+                activities.push({
+                    id: 'general-2',
+                    title: 'Inspect Farm Infrastructure',
+                    crop: 'General',
+                    area: 'Farm',
+                    time: '10:00 AM',
+                    priority: 'low',
+                    icon: 'fas fa-tools',
+                    description: 'Check irrigation systems, tools, and equipment'
+                });
+            }
+            
+            return activities;
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuthStatus();
+            loadFarmRecords();
+            loadDailyActivities();
+            const cropForm = document.getElementById('cropForm');
+            if (cropForm) {
+                cropForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const payload = {
+                        nitrogen: parseFloat(document.getElementById('nitrogen').value),
+                        phosphorus: parseFloat(document.getElementById('phosphorus').value),
+                        potassium: parseFloat(document.getElementById('potassium').value),
+                        temperature: parseFloat(document.getElementById('temperature').value),
+                        humidity: parseFloat(document.getElementById('humidity').value),
+                        rainfall: parseFloat(document.getElementById('rainfall').value),
+                        ph: parseFloat(document.getElementById('ph').value)
+                    };
+                    try {
+                        const res = await fetch(API_BASE + '/recommend-crop', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            document.getElementById('cropName').textContent = data.crop;
+                            document.getElementById('cropConfidence').textContent = data.confidence;
+                            document.getElementById('cropRecommendation').textContent = data.recommendation;
+                            document.getElementById('cropResult').style.display = 'block';
+                        } else {
+                            alert('Error: ' + (data.error || 'Unable to get recommendation'));
+                        }
+                    } catch (err) {
+                        alert('Network error');
+                    }
+                });
+            }
+            const fertForm = document.getElementById('fertilizerForm');
+            if (fertForm) {
+                fertForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const payload = {
+                        nitrogen: parseFloat(document.getElementById('fert_nitrogen').value),
+                        phosphorus: parseFloat(document.getElementById('fert_phosphorus').value),
+                        potassium: parseFloat(document.getElementById('fert_potassium').value),
+                        temperature: parseFloat(document.getElementById('fert_temperature').value),
+                        humidity: parseFloat(document.getElementById('fert_humidity').value),
+                        soil_type: document.getElementById('soil_type').value
+                    };
+                    try {
+                        const res = await fetch(API_BASE + '/recommend-fertilizer', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            document.getElementById('fertilizerName').textContent = data.fertilizer;
+                            document.getElementById('fertilizerConfidence').textContent = data.confidence;
+                            document.getElementById('fertilizerRecommendation').textContent = data.recommendation;
+                            document.getElementById('fertilizerDosage').textContent = data.dosage || data.uses;
+                            document.getElementById('fertilizerTime').textContent = data.application || '';
+                            const comp = document.getElementById('fertilizerComposition');
+                            comp.innerHTML = `
+                                <p>N: ${data.composition.nitrogen}</p>
+                                <p>P: ${data.composition.phosphorus}</p>
+                                <p>K: ${data.composition.potassium}</p>
+                            `;
+                            document.getElementById('fertilizerResult').style.display = 'block';
+                        } else {
+                            alert('Error: ' + (data.error || 'Unable to get recommendation'));
+                        }
+                    } catch (err) {
+                        alert('Network error');
+                    }
+                });
+            }
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('leafImage');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            const fileNameEl = document.getElementById('fileName');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            function showImage(file) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    previewImg.src = reader.result;
+                    imagePreview.style.display = 'block';
+                    fileNameEl.textContent = file.name;
+                    analyzeBtn.style.display = 'inline-block';
+                    clearBtn.style.display = 'inline-block';
+                    document.getElementById('analysisValues').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+            if (dropZone) {
+                dropZone.addEventListener('dragover', (e) => { e.preventDefault(); });
+                dropZone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                        showImage(e.dataTransfer.files[0]);
+                    }
+                });
+            }
+            if (fileInput) {
+                fileInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) showImage(file);
+                });
+            }
+            window.clearLeafImage = function() {
+                if (fileInput) fileInput.value = '';
+                if (imagePreview) imagePreview.style.display = 'none';
+                document.getElementById('analysisValues').style.display = 'none';
+                if (analyzeBtn) analyzeBtn.style.display = 'none';
+                if (clearBtn) clearBtn.style.display = 'none';
+                document.getElementById('diseaseResult').style.display = 'none';
+            };
+            window.analyzeLeafImage = async function() {
+                try {
+                    const imgSrc = previewImg.src;
+                    if (!imgSrc) return;
+                    const res = await fetch(API_BASE + '/analyze-leaf', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ image: imgSrc })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        document.getElementById('diagnosisTitle').textContent = data.diagnosis;
+                        document.getElementById('diagnosisDescription').textContent = data.description;
+                        document.getElementById('diseaseConfidence').textContent = data.confidence + '%';
+                        const sev = document.getElementById('diseaseSeverity');
+                        sev.textContent = ['Low','Medium','High'][Math.min(2, Math.max(0, data.severity))];
+                        document.getElementById('diseaseRemedy').textContent = data.remedy;
+                        document.getElementById('diseaseResult').style.display = 'block';
+                        document.getElementById('detectedColor').textContent = Math.round(data.analysis.avg_green);
+                        document.getElementById('detectedTexture').textContent = Math.round(data.analysis.texture_variance);
+                        document.getElementById('detectedSpots').textContent = Math.round(data.analysis.avg_red);
+                    } else {
+                        alert('Error: ' + (data.error || 'Unable to analyze image'));
+                    }
+                } catch (err) {
+                    alert('Network error');
+                }
+            };
+            window.getWeather = async function() {
+                const city = document.getElementById('weather_city').value;
+                try {
+                    const res = await fetch(API_BASE + '/weather', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ city })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        const current = data.data.current;
+                        document.getElementById('currentTemp').textContent = current.temp + '°C';
+                        document.getElementById('currentHumidity').textContent = current.humidity;
+                        document.getElementById('currentRainfall').textContent = current.rainfall || 0;
+                        document.getElementById('currentWind').textContent = current.wind_speed;
+                        const forecastContainer = document.getElementById('forecastContainer');
+                        forecastContainer.innerHTML = '';
+                        (data.data.forecast || []).forEach(f => {
+                            const item = document.createElement('div');
+                            item.className = 'forecast-item';
+                            item.innerHTML = `<h4>${f.day}</h4><p>Max: ${f.temp_max}°C</p><p>Min: ${f.temp_min}°C</p><p>Rainfall: ${f.rainfall || 0} mm</p><p>Condition: ${f.condition}</p>`;
+                            forecastContainer.appendChild(item);
+                        });
+                        const alerts = data.data.alerts || [];
+                        const alertsContainer = document.getElementById('alertsContainer');
+                        const alertsList = document.getElementById('alertsList');
+                        if (alerts.length) {
+                            alertsList.innerHTML = alerts.map(a => `<div class="alert-item">${a}</div>`).join('');
+                            alertsContainer.style.display = 'block';
+                        } else {
+                            alertsContainer.style.display = 'none';
+                        }
+                        document.getElementById('weatherResult').style.display = 'block';
+                    } else {
+                        alert('Error: ' + (data.error || 'Unable to fetch weather'));
+                    }
+                } catch (err) {
+                    alert('Network error');
+                }
+            };
+            window.sendMessage = async function() {
+                const input = document.getElementById('chatInput');
+                const text = input.value.trim();
+                if (!text) return;
+                input.value = '';
+                const box = document.getElementById('chatBox');
+                const userMsg = document.createElement('div');
+                userMsg.className = 'message user-message';
+                userMsg.innerHTML = `<p>${text}</p>`;
+                box.appendChild(userMsg);
+                box.scrollTop = box.scrollHeight;
+                try {
+                    const language = document.getElementById('chatLanguage').value;
+                    const res = await fetch(API_BASE + '/chatbot', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: text, language })
+                    });
+                    const data = await res.json();
+                    const bot = document.createElement('div');
+                    bot.className = 'message bot-message';
+                    bot.innerHTML = `<p>${data.success ? data.response : 'Error: ' + (data.error || 'Unable to respond')}</p>`;
+                    box.appendChild(bot);
+                    box.scrollTop = box.scrollHeight;
+                } catch (err) {
+                    const bot = document.createElement('div');
+                    bot.className = 'message bot-message';
+                    bot.innerHTML = `<p>Network error</p>`;
+                    box.appendChild(bot);
+                    box.scrollTop = box.scrollHeight;
+                }
+            };
+            window.toggleVoiceRecognition = function() {
+                const btn = document.getElementById('voiceBtn');
+                const status = document.getElementById('voiceStatus');
+                const statusText = document.getElementById('voiceStatusText');
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SpeechRecognition) {
+                    alert('Voice recognition not supported');
+                    return;
+                }
+                if (!btn._recognition) {
+                    btn._recognition = new SpeechRecognition();
+                    btn._recognition.lang = document.getElementById('chatLanguage').value === 'malayalam' ? 'ml-IN' : 'en-US';
+                    btn._recognition.continuous = false;
+                    btn._recognition.interimResults = false;
+                    btn._recognition.onstart = () => { btn.classList.add('recording'); status.style.display = 'block'; statusText.textContent = '🎤 Listening...'; };
+                    btn._recognition.onresult = (e) => {
+                        const transcript = e.results[0][0].transcript;
+                        document.getElementById('chatInput').value = transcript;
+                        statusText.textContent = '✅ Captured voice';
+                    };
+                    btn._recognition.onend = () => { btn.classList.remove('recording'); setTimeout(() => status.style.display = 'none', 500); };
+                    btn._recognition.onerror = () => { btn.classList.remove('recording'); statusText.textContent = '❌ Error'; setTimeout(() => status.style.display = 'none', 800); };
+                }
+                btn._recognition.start();
+            };
+            window.speakDiagnosis = function() {
+                const t = document.getElementById('diagnosisDescription').textContent;
+                const u = new SpeechSynthesisUtterance(t);
+                speechSynthesis.speak(u);
+            };
+        });
+        (function(){
+            if (location.protocol === 'file:') {
+                API_BASE = 'http://localhost:5000/api';
+            }
+        })();
+    </script>
+    </body>
+    </html>

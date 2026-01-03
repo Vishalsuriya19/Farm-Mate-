@@ -1,0 +1,85 @@
+Questions about agriculture in Kerala
+==================================================
+Sample FAQ Data
+
+What are the main crops grown in Kerala, and how would you assist with their cultivation?
+
+What are some common pests and diseases affecting coconut, paddy, or rubber crops in Kerala, and what are your management strategies?
+
+How do you assess soil health for different crops grown in Kerala?
+
+What are some modern agricultural techniques suitable for Kerala's climate and soil?
+
+How would you advise a farmer on best practices for water management in the region, considering both heavy rainfall and potential dry spells?
+
+What are your experiences with other crops important to Kerala, such as tapioca, rubber, arecanut, and cardamom?
+
+How would you help farmers in Kerala adopt sustainable and eco-friendly farming practices?
+
+FarmMate Crop Recommendation System
+===================================
+Input Parameters
+
+N	P	K	temperature	humidity	ph		rainfall	label
+90	42	43	20.87974371	82.00274423	6.502985292	202.9355362	rice
+32	57	18	15.53834801	23.75560241	5.695422863	107.3850593	kidneybeans
+28	48	15	25.16125354	55.25435777	9.254089438	40.89732789	mothbeans
+44	77	21	32.63918668	61.3009051	7.326980454	61.83876146	blackgram
+29	22	43	19.66329768	87.95158129	5.561851831	106.0380805	pomegranate
+102	71	48	28.65456263	79.28693687	5.695267822	102.4633775	banana
+40	24	25	28.70595247	50.44030129	5.445008416	95.8946444	mango
+
+FarmMate Plant Disease Detection
+================================
+Upload the plant leaf image
+
+Potato: Late blight, Potato virus Y, Potato spindle tuber.
+Tomato: Spotted wilt virus, Yellow leaf curl virus, Late blight.
+Rice: Rice blast, Sheath blight, Bacterial leaf blight.
+Cotton: Bacterial blight, Fusarium wilt.
+Wheat: Stem rust, Yellow rust, Soilborne yellow mosaic.
+Cassava: African cassava mosaic disease, Cassava brown streak disease.
+Soybean: Asian soybean rust, Soybean cyst nematode disease. 
+
+FarmMate Crop and Fertilizer Recommendation
+===========================================
+
+Input Parameters
+
+N	P	K	temperature	humidity	ph		rainfall	label
+90	42	43	20.87974371	82.00274423	6.502985292	202.9355362	rice
+32	57	18	15.53834801	23.75560241	5.695422863	107.3850593	kidneybeans
+28	48	15	25.16125354	55.25435777	9.254089438	40.89732789	mothbeans
+44	77	21	32.63918668	61.3009051	7.326980454	61.83876146	blackgram
+29	22	43	19.66329768	87.95158129	5.561851831	106.0380805	pomegranate
+102	71	48	28.65456263	79.28693687	5.695267822	102.4633775	banana
+40	24	25	28.70595247	50.44030129	5.445008416	95.8946444	mango
+
+Common Fertilizer Types
+
+Fertilizers are available in various forms and NPK ratios (Nitrogen-Phosphorus-Potassium). 
+
+Urea: A primary source of Nitrogen (approx. 46% N).
+DAP (Diammonium Phosphate): A complex fertilizer providing both Nitrogen (18% N) and Phosphorus (46% P2O5).
+MKP (Mono Potassium Phosphate): A water-soluble fertilizer for foliar or drip application (00:52:34 NPK ratio).
+Complete Fertilizers (e.g., NPK 19:19:19 or 10-20-10): Contain balanced or specific ratios of the three primary nutrients for general use.
+Organic Fertilizers: Sources like Farm Yard Manure (FYM), compost, and bone meal provide nutrients and improve soil health over time. 
+
+
+FarmMate: Smart Crop & Fertilizer Suggestor
+===========================================
+
+Input Parameters
+
+N	P	K	temperature	humidity	ph		rainfall	label
+90	42	43	20.87974371	82.00274423	6.502985292	202.9355362	rice
+32	57	18	15.53834801	23.75560241	5.695422863	107.3850593	kidneybeans
+28	48	15	25.16125354	55.25435777	9.254089438	40.89732789	mothbeans
+44	77	21	32.63918668	61.3009051	7.326980454	61.83876146	blackgram
+29	22	43	19.66329768	87.95158129	5.561851831	106.0380805	pomegranate
+102	71	48	28.65456263	79.28693687	5.695267822	102.4633775	banana
+40	24	25	28.70595247	50.44030129	5.445008416	95.8946444	mango
+
+
+Crop & Fertilizer Suggestor" refers to systems and applications that use data analytics and machine learning to recommend the most suitable crops and optimal fertilizers based on specific soil and environmental conditions. 
+These systems typically rely on input data such as NPK (Nitrogen, Phosphorus, Potassium) levels, pH, temperature, humidity, and rainfall to provide data-driven recommendations to farmers, with the goal of increasing yield and promoting sustainable practices. 

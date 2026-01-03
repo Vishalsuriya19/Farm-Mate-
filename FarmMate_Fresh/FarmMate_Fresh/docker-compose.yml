@@ -1,0 +1,53 @@
+services:
+  # Backend Service - Flask API
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: farmmate-backend
+    ports:
+      - "5001:5000"
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+      - groq_api_key=${GROQ_API_KEY:-}
+      - WEATHER_API_KEY=${WEATHER_API_KEY:-}
+    volumes:
+      - ./backend/models:/app/backend/models:ro
+      - ./backend/.env:/app/backend/.env:ro
+    networks:
+      - farmmate-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:5000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Frontend Service - Nginx
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: farmmate-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - farmmate-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "sh", "-c", "curl -f http://localhost/ > /dev/null"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+networks:
+  farmmate-network:
+    driver: bridge
+
+volumes:
+  models-data:

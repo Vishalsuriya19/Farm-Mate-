@@ -1,0 +1,64 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+farm/
+venv/
+env/
+ENV/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Model files (if very large, exclude from image)
+# backend/models/*.pkl
+
+# Build files
+dist/
+build/
+*.egg-info/
+
+# Explicitly ignore local virtualenvs and large caches
+backend/venv/
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+farm/Lib/site-packages/
+farm/Lib/distutils-precedence.pth
+
+# Python and tooling caches
+.cache/
+.pytest_cache/
+.mypy_cache/
+__pycache__/
+
+# Wheels and local package files
+*.whl
+*.tar.gz
+
+# Git and other VCS
+.git/
+.gitignore

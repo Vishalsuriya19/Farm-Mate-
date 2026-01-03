@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Farm Mate - Dashboard </title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --green-600: #06a24a;
+      --green-700: #028a3a;
+      --accent: #0ea84c;
+      --bg: #f3fff6; /* very light green */
+      --nav-height: 72px;
+      --radius-lg: 14px;
+      --soft-shadow: 0 6px 18px rgba(4,64,24,0.08);
+      --glass: rgba(255,255,255,0.55);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#f6fff7 0%, #eefcf0 55%);
+      color:#0b3a1f;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Top header (green bar) */
+    .topbar{
+      height:var(--nav-height);
+      background: linear-gradient(90deg, var(--green-600), var(--green-700));
+      display:flex;
+      align-items:center;
+      padding:0 20px;
+      color:white;
+      gap:18px;
+      box-shadow: 0 4px 12px rgba(2,90,38,0.08);
+      position:sticky;
+      top:0;
+      z-index:50;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:180px;
+    }
+    .logo {
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background: radial-gradient(circle at 30% 25%, #fff3 0%, transparent 20%), linear-gradient(180deg,#00bd55,#018e39);
+      display:inline-grid;
+      place-items:center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      flex-shrink:0;
+    }
+    .logo svg{width:24px;height:24px;fill:#fff}
+
+    .brand h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.2px;
+      font-weight:700;
+    }
+
+    /* nav */
+    .nav-wrap{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex:1;
+      justify-content:center;
+    }
+    nav{
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      padding:8px 14px;
+      border-radius:999px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      box-shadow: var(--soft-shadow);
+    }
+    nav a{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:999px;
+      text-decoration:none;
+      color:rgba(255,255,255,0.95);
+      font-weight:600;
+      font-size:14px;
+      opacity:0.92;
+    }
+    nav a.active{
+      background: rgba(255,255,255,0.18);
+      color:white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08) inset;
+    }
+
+    /* right actions */
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      min-width:170px;
+      justify-content:flex-end;
+    }
+    .lang-btn{
+      background: rgba(255,255,255,0.12);
+      color:white;
+      border: none;
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:600;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+    }
+    .profile{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      background:linear-gradient(180deg,#fff,#fff1);
+      display:inline-grid;
+      place-items:center;
+      color:var(--green-700);
+      font-weight:700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      cursor:pointer;
+    }
+
+    /* main header area below topbar */
+    .container{
+      max-width:1180px;
+      margin:28px auto;
+      padding:0 18px;
+    }
+    .hero{
+      background:
+        linear-gradient(90deg, rgba(1,60,30,0.07), rgba(1,60,30,0.08)),
+        linear-gradient(180deg, rgba(2,138,58,0.98), rgba(6,162,74,0.92));
+      color:white;
+      padding:36px 28px;
+      border-radius:18px;
+      box-shadow: var(--soft-shadow);
+      display:flex;
+      align-items:center;
+      gap:24px;
+      min-height:120px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* subtle texture/shimmer (pure CSS) */
+    .hero::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,0.06), transparent 10%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.04), transparent 10%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%);
+      mix-blend-mode: overlay;
+      pointer-events:none;
+      border-radius:inherit;
+      opacity:0.9;
+    }
+
+    .hero .heading{
+      position:relative;
+      z-index:2;
+      max-width:880px;
+    }
+    .hero h2{
+      margin:0;
+      font-size:28px;
+      font-weight:800;
+      letter-spacing:0.2px;
+    }
+    .hero p{
+      margin:10px 0 0 0;
+      opacity:0.95;
+      font-size:15px;
+      font-weight:500;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .nav-wrap{justify-content:flex-start}
+      nav{display:none}
+      .mobile-toggle{display:inline-flex}
+      .container{margin-top:14px}
+      .hero{padding:22px}
+      .hero h2{font-size:20px}
+    }
+
+    /* mobile menu when open */
+    .mobile-toggle{
+      display:none;
+      background:transparent;
+      border:0;
+      color:white;
+      padding:8px;
+      margin-left:6px;
+      cursor:pointer;
+      font-size:18px;
+    }
+    .mobile-nav{
+      display:none;
+      position: absolute;
+      left:20px;
+      right:20px;
+      top:var(--nav-height);
+      background: #fff;
+      border-radius:12px;
+      box-shadow: 0 8px 30px rgba(6,64,24,0.12);
+      padding:12px;
+      z-index:40;
+    }
+    .mobile-nav a{
+      display:block;
+      padding:10px 12px;
+      color:#063a1b;
+      font-weight:600;
+      text-decoration:none;
+      border-radius:8px;
+    }
+    .mobile-nav a + a{margin-top:6px}
+    .mobile-nav a.active{background:#f1fdf4}
+	
+	body{
+        font-family: "Inter", sans-serif;
+        background: #edfff4;
+        margin: 0;
+        padding: 40px;
+    }
+
+    .cards-container{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 26px;
+    }
+
+    .card{
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    .card-title{
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #064d2e;
+    }
+
+    .crop-img{
+        width: 100%;
+        height: 170px;
+        border-radius: 14px;
+        object-fit: cover;
+        margin-bottom: 12px;
+    }
+
+    .label{
+        margin-top: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .progress{
+        width: 100%;
+        height: 8px;
+        border-radius: 4px;
+        background: #d9d9d9;
+        overflow: hidden;
+        margin: 6px 0;
+    }
+
+    .bar{
+        height: 100%;
+        width: 75%;
+        background: #0b7a2f;
+    }
+
+    .badge{
+        color: #0b7a2f;
+        font-size: 13px;
+        font-weight: 700;
+        background: #d8ffe8;
+        padding: 4px 10px;
+        border-radius: 12px;
+    }
+
+    /** Weather card **/
+    .weather-main-img{
+        width: 100%;
+        height: 160px;
+        border-radius: 14px;
+        object-fit: cover;
+        margin-bottom: 20px;
+    }
+
+    .weather-stats{
+        display: flex;
+        justify-content: space-around;
+        margin: 14px 0;
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    .weather-footer{
+        margin-top: 16px;
+        background:#cfffe4;
+        padding: 10px 18px;
+        border-radius: 12px;
+        font-weight: 600;
+        color:#056534;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    /** Chat card **/
+    .chat-window{
+        background: #f6fbff;
+        padding: 14px;
+        border-radius: 12px;
+        font-size: 15px;
+        margin-bottom: 34px;
+        border: 1px solid #dce9f1;
+    }
+
+    .input-box{
+        background: #f2f9ff;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 14px;
+        color:#47606b;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border:1px solid #cce3f3;
+    }
+
+    .input-box span {
+        opacity: .8;
+    }
+
+    .send-btn{
+        cursor: pointer;
+        font-size:20px;
+    }
+	
+	.farm-footer {
+    background: #00A23A; /* same green tone */
+    color: #ffffff;
+    text-align: center;
+    font-size: 15px;
+    padding: 18px 10px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.farm-footer p {
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+a:link,
+a:visited,
+a:hover,
+a:active {
+  text-decoration: none
+  
+}
+  </style>
+</head>
+<body>
+
+  <!-- top header bar -->
+  <header class="topbar" role="banner">
+    <div class="brand" aria-label="Farm Mate brand">
+      <div class="logo" aria-hidden="true">
+        <!-- plant icon -->
+        
+      </div>
+	  <img src=farmmatelogo.jpg width=200 height=100></img>
+      <h1></h1>
+    </div>
+
+    <div class="nav-wrap" role="navigation" aria-label="Main navigation">
+      <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileNav" title="Open menu">
+        ☰
+      </button>
+
+      <nav aria-hidden="false" id="mainNav">
+        <a class="active" href="#dashboard">Dashboard</a>
+      <a href="https://agritech-8xhxwr4xckan7mfnugumhj.streamlit.app/">AI Assistant</a>
+      <a href="https://croprecommendation-wwziasb9jkmebronsxtqbk.streamlit.app/">Crop Recommendations</a>
+      <a href="https://plant-disease-detection-kn9e7jnedvdtw8x65paf79.streamlit.app/">Disease Detection</a>
+      <a href="https://cropfertilizer-5ox8v4ta9grqnjx3cr76ru.streamlit.app/">Alerts</a>
+      </nav>
+    </div>
+
+    <div class="actions">
+      <button class="lang-btn" title="Change language">
+        <!-- small globe icon -->
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2a10 10 0 100 20 10 10 0 000-20z" fill="rgba(255,255,255,0.18)"></path>
+        </svg>
+        
+      </button>
+
+      <div class="profile" title="User">
+        <!-- initials -->
+        FM
+      </div>
+    </div>
+
+    <!-- mobile nav dropdown -->
+<div class="mobile-nav" id="mobileNav" role="menu" aria-hidden="true">
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="https://agritech-8xhxwr4xckan7mfnugumhj.streamlit.app/">AI Assistant</a>
+      <a href="https://croprecommendation-wwziasb9jkmebronsxtqbk.streamlit.app/">Crop Recommendations</a>
+      <a href="https://plant-disease-detection-kn9e7jnedvdtw8x65paf79.streamlit.app/">Disease Detection</a>
+      <a href="https://cropfertilizer-5ox8v4ta9grqnjx3cr76ru.streamlit.app/">Alerts</a>
+    </div>
+    
+  </header>
+
+  <!-- main container -->
+  <main class="container" role="main">
+    <!-- hero / dashboard welcome -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="heading">
+        <h2 id="heroTitle">Welcome to AI-powered Farming assistant for Kerala
+Farmers
+</h2>
+        <p>Manage your crops, monitor weather, and get AI-powered insights all in one place.</p>
+      </div>
+
+      <!-- optional right-side small visual -->
+      <div style="margin-left:auto; opacity:0.12; font-weight:900; font-size:80px; transform:translateY(-8px);">
+        🌾
+      </div>
+    </section>
+
+    <!-- a small spacer -->
+    <div style="height:22px"></div>
+
+    <!-- placeholder area for content -->
+    <section aria-label="Dashboard content">
+      <!-- sample card row -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+        <div style="background:white;padding:16px;border-radius:12px;box-shadow:var(--soft-shadow)">
+          <strong>Quick Stats</strong>
+		  <a href="https://croprecommendation-wwziasb9jkmebronsxtqbk.streamlit.app/">
+          <p style="margin:8px 0 0 0;color:#405b3e">Crop health, weather, and alerts summary</p>
+		  <img  src="crop-planning.jpg" width=300 height=300 alt="Crop">
+		  </a>
+        </div>
+        <div style="background:white;padding:16px;border-radius:12px;box-shadow:var(--soft-shadow)">
+          <strong>Recent Alerts</strong>
+          <a href="https://cropfertilizer-5ox8v4ta9grqnjx3cr76ru.streamlit.app/">
+		  <p style="margin:8px 0 0 0;color:#405b3e">2 urgent alerts</p>
+		  
+		   <img  src="farming.jpg" width=300 height=300 alt="Crop">
+		   </a>
+        </div>
+        <div style="background:white;padding:16px;border-radius:12px;box-shadow:var(--soft-shadow)">
+          <strong>AI Suggestions</strong>
+		 <a href="https://cropsuggestion-2ed2rfae32mfvvgo74hzg8.streamlit.app/">
+          <p style="margin:8px 0 0 0;color:#405b3e">1 suggestion available</p>
+		  <img  src="desease-dect.jpeg" width=300 height=300 alt="Crop">
+		  </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Mobile toggle behavior: shows/hides mobile nav
+    (function(){
+      const toggle = document.getElementById('mobileToggle');
+      const mobileNav = document.getElementById('mobileNav');
+      const mainNav = document.getElementById('mainNav');
+
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        if (!open) {
+          mobileNav.style.display = 'block';
+          mobileNav.setAttribute('aria-hidden', 'false');
+        } else {
+          mobileNav.style.display = 'none';
+          mobileNav.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Clicking outside will close mobile nav
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!mobileNav.contains(target) && !toggle.contains(target) && window.innerWidth < 880) {
+          mobileNav.style.display = 'none';
+          mobileNav.setAttribute('aria-hidden', 'true');
+          toggle && toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // on resize, ensure nav visibility is correct
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 880){
+          mobileNav.style.display = 'none';
+          mobileNav.setAttribute('aria-hidden', 'true');
+          toggle && toggle.setAttribute('aria-expanded', 'false');
+          mainNav && (mainNav.style.display = 'inline-flex');
+        } else {
+          mainNav && (mainNav.style.display = 'none');
+        }
+      });
+
+      // initialize correct display
+      if (window.innerWidth < 880){
+        mainNav && (mainNav.style.display = 'none');
+      }
+    })();
+  </script>
+  
+  <div class="cards-container">
+
+    <!-- Card 1 - Crop Status -->
+    <div class="card">
+        <div class="card-title">🌱 Crop Status</div>
+<a href="https://plant-disease-detection-kn9e7jnedvdtw8x65paf79.streamlit.app/">
+        <img class="crop-img" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" alt="Crop">
+
+        <strong>Current Crop: Rice</strong>
+        <p style="font-size:14px; opacity:.7;">📅 Planted 45 days ago</p>
+
+        <div class="label">
+            <span>Growth Stage</span>
+            <span>75%</span>
+        </div>
+        <div class="progress"><div class="bar"></div></div>
+
+        <div class="label">
+            <span>Health</span>
+            <span class="badge">Healthy</span>
+        </div>
+
+        <div class="label" style="margin-top:16px;">
+            <span>Expected Harvest:</span>
+            <span style="font-weight:700;">25 days</span>
+        </div>
+		</a>
+		
+    </div>
+
+    <!-- Card 2 - Weather -->
+    <div class="card">
+	<a href="https://keralaweatherprediction-ah6ybc2wjar3yaovga5sla.streamlit.app/"> 
+        <div class="card-title">⛅ Weather Updates</div>
+
+        <img class="weather-main-img" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="Weather">
+
+        <div class="weather-stats">
+            <div>🌡️ 28°C <br><span style="font-size:13px; font-weight:500;">Today</span></div>
+            <div>☀️ 32°C <br><span style="font-size:13px; font-weight:500;">Tomorrow</span></div>
+        </div>
+
+        <div class="label">
+            <span>💧 Humidity</span>
+            <span>🌬️ Wind Speed</span>
+        </div>
+
+        <div class="weather-footer">
+            Good day for watering crops
+        </div
+		</a>
+    </div>
+
+    <!-- Card 3 - AI Chat -->
+	
+    <div class="card">
+	<a href="https://agritech-8xhxwr4xckan7mfnugumhj.streamlit.app">
+        <div class="card-title">💬 AI Farming Assistant Chat</div>
+
+        <div class="chat-window">
+            🤖 Hello! I'm your AI farming assistant.<br>
+            How can I help you today?
+        </div>
+
+        <div class="input-box">
+            <span>Ask about crops, weather, diseases...</span>
+            <div class="send-btn">📨</div>
+        </div>
+		</a>
+    </div>
+
+</div>
+</body>
+<footer class="farm-footer">
+    <p>© 2025 FARM MATE. Empowering farmers with technology.</p>
+</footer>
+
+<style>
+
+</style>
+
+</html>
